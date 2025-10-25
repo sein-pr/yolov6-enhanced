@@ -1,0 +1,136 @@
+═══════════════════════════════════════════════════════════════════════════════
+  HOW TO USE THE TRAINING CODE IN KAGGLE
+═══════════════════════════════════════════════════════════════════════════════
+
+YOU HAVE 3 OPTIONS TO RUN THE CODE:
+
+═══════════════════════════════════════════════════════════════════════════════
+OPTION 1: COPY-PASTE METHOD (Easiest - 2 Minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Open 'kaggle_training_code.py' on your PC (double-click to open in notepad)
+
+2. Select ALL code:
+   - Press Ctrl+A (Windows) or Cmd+A (Mac)
+
+3. Copy:
+   - Press Ctrl+C (Windows) or Cmd+C (Mac)
+
+4. Go to your Kaggle notebook
+   - https://www.kaggle.com/code
+
+5. Create new code cell:
+   - Click "+ Code" button
+
+6. Paste:
+   - Click in the cell
+   - Press Ctrl+V (Windows) or Cmd+V (Mac)
+
+7. Run:
+   - Click "Save Version" → "Save & Run All"
+
+✅ DONE! The code will run all the way through.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+OPTION 2: ORGANIZED CELLS METHOD (Better for debugging)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Open 'kaggle_training_code.py' on your PC
+
+2. You'll see comments like this:
+   # =============================================================================
+   # CELL 1: Setup and Installation
+   # =============================================================================
+
+3. For each CELL section:
+   a. Create a new code cell in Kaggle (click "+ Code")
+   b. Copy ONLY that CELL's code
+   c. Paste into the cell
+   d. Repeat for all 12 cells
+
+4. Run:
+   - Click "Save Version" → "Save & Run All"
+
+✅ BENEFIT: Easier to see progress and debug if something goes wrong
+
+
+═══════════════════════════════════════════════════════════════════════════════
+OPTION 3: MANUAL TYPING (Not Recommended)
+═══════════════════════════════════════════════════════════════════════════════
+
+Just copy-paste! Don't type manually - too error-prone.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ "Dataset not found"
+   → Cell 5: Update line:
+     dataset_source = "/kaggle/input/YOUR-ACTUAL-DATASET-NAME"
+   → Check: !ls /kaggle/input  (to see available datasets)
+
+❌ "Out of memory"
+   → Cell 9: Change:
+     --batch 32  to  --batch 16
+
+❌ "No module named..."
+   → Re-run Cell 1 (Installation)
+
+❌ Code seems stuck
+   → Check "Console" tab at bottom of Kaggle page
+   → Training takes time! Look for "Epoch 1/200" messages
+
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK START EXAMPLE
+═══════════════════════════════════════════════════════════════════════════════
+
+Here's what your Kaggle notebook should look like:
+
+┌─────────────────────────────────────────────────────────────────┐
+│ Cell 1 (Code):                                                  │
+│ !git clone https://github.com/meituan/YOLOv6.git              │
+│ %cd YOLOv6                                                     │
+│ !pip install -q -r requirements.txt                           │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ Cell 2 (Code):                                                  │
+│ # CBAM creation code here...                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+... (continue for all cells) ...
+
+┌─────────────────────────────────────────────────────────────────┐
+│ Cell 9 (Code):                                                  │
+│ !python tools/train.py --batch 32 --epochs 200 ...            │
+└─────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+FINAL TIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Test with 5 epochs first (Cell 9: --epochs 5) 
+  Takes only 10 minutes to verify everything works!
+
+✓ Watch the Console tab for progress
+
+✓ GPU must be enabled! (Settings → Accelerator → GPU T4 or P100)
+
+✓ Training results appear in Output tab after completion
+
+✓ Download the zip file from Output tab when done
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Need more help? Check:
+- KAGGLE_QUICKSTART.md (step-by-step guide)
+- KAGGLE_CHECKLIST.txt (checklist format)
+- KAGGLE_SETUP_GUIDE.md (detailed documentation)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+

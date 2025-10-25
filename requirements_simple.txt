@@ -1,0 +1,28 @@
+# Simplified requirements for YOLOv6 Enhanced
+# Use after installing PyTorch separately
+
+# Core Dependencies
+numpy>=1.24.0
+opencv-python>=4.1.2
+PyYAML>=5.3.1
+scipy>=1.4.1
+tqdm>=4.41.0
+addict>=2.4.0
+
+# Training & Visualization
+tensorboard>=2.7.0
+
+# COCO Evaluation (Windows-compatible)
+pycocotools-windows>=2.0
+
+# Model Export
+onnx>=1.10.0
+
+# Model Analysis
+thop
+
+# Note: onnx-simplifier is optional and requires cmake
+# Skip if you don't have cmake installed
+# onnx-simplifier>=0.3.6
+
+

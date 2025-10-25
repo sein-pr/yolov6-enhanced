@@ -1,0 +1,40 @@
+# Complete requirements file for YOLOv6 Enhanced
+# Install with: pip install -r requirements_all.txt
+#
+# For CUDA support, first install PyTorch:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#
+# Or for CPU only:
+# pip install torch torchvision torchaudio
+
+# Deep Learning Framework (install first with CUDA support from above)
+# torch>=1.8.0
+# torchvision>=0.9.0
+# torchaudio>=0.8.0
+
+# Core Dependencies
+numpy>=1.24.0
+opencv-python>=4.1.2
+PyYAML>=5.3.1
+scipy>=1.4.1
+tqdm>=4.41.0
+addict>=2.4.0
+
+# Training & Visualization
+tensorboard>=2.7.0
+
+# COCO Evaluation (Windows-compatible version)
+pycocotools-windows>=2.0; sys_platform == 'win32'
+pycocotools>=2.0; sys_platform != 'win32'
+
+# Model Export
+onnx>=1.10.0
+onnx-simplifier>=0.3.6
+
+# Model Analysis
+thop
+
+# Optional: Quantization
+# pytorch-quantization>=2.1.1
+
+

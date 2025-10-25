@@ -1,0 +1,64 @@
+# Disease Detection Dataset Configuration
+# 
+# This is a template for configuring your disease detection dataset.
+# Modify the paths and class names according to your specific dataset.
+#
+# Dataset structure should follow YOLO format:
+# dataset_root/
+#   ├── images/
+#   │   ├── train/
+#   │   │   ├── image001.jpg
+#   │   │   ├── image002.jpg
+#   │   │   └── ...
+#   │   ├── val/
+#   │   │   ├── image001.jpg
+#   │   │   └── ...
+#   │   └── test/ (optional)
+#   └── labels/
+#       ├── train/
+#       │   ├── image001.txt
+#       │   ├── image002.txt
+#       │   └── ...
+#       ├── val/
+#       │   ├── image001.txt
+#       │   └── ...
+#       └── test/ (optional)
+
+# Dataset paths (relative to YOLOv6 root directory)
+train: ./dataset/images/train     # Path to training images
+val: ./dataset/images/valid       # Path to validation images
+test: ./dataset/images/test       # Path to test images
+
+# Whether this is a COCO dataset (set to False for custom datasets)
+is_coco: False
+
+# Number of classes in your dataset
+nc: 9
+
+# Class names - Your tomato disease dataset
+names: [
+    'Early Blight',              # Class 0
+    'Healthy',                   # Class 1
+    'Late Blight',               # Class 2
+    'Leaf Miner',                # Class 3
+    'Leaf Mold',                 # Class 4
+    'Mosaic Virus',              # Class 5
+    'Septoria',                  # Class 6
+    'Spider Mites',              # Class 7
+    'Yellow Leaf Curl Virus'     # Class 8
+]
+
+# Optional: Add dataset-specific metadata
+dataset_info:
+  description: "Tomato Leaf Disease Detection Dataset"
+  image_size: 640  # Input image size for training
+  total_train_images: 0  # Update with your dataset statistics
+  total_val_images: 0    # Update with your dataset statistics
+  created: "2024"
+  
+# Data preprocessing notes:
+# - Images should be in JPG, JPEG, or PNG format
+# - Label files (.txt) should contain: <class_id> <x_center> <y_center> <width> <height>
+#   All coordinates should be normalized (0-1)
+# - Ensure class IDs match the order in 'names' list (0-indexed)
+

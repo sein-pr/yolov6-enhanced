@@ -1,0 +1,157 @@
+═══════════════════════════════════════════════════════════════════════════════
+  KAGGLE TRAINING CHECKLIST - YOLOv6 Enhanced Disease Detection
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE YOU START:
+-----------------
+[  ] Have Kaggle account (free): https://www.kaggle.com
+[  ] Have dataset folder organized correctly:
+     ├── dataset/
+     │   ├── images/
+     │   │   ├── train/
+     │   │   ├── valid/
+     │   │   └── test/
+     │   └── labels/
+     │       ├── train/
+     │       ├── valid/
+     │       └── test/
+
+
+STEP 1: PREPARE DATASET (On Your PC)
+-------------------------------------
+[  ] Open PowerShell in project directory
+[  ] Run: Compress-Archive -Path dataset -DestinationPath tomato_dataset.zip
+[  ] Verify tomato_dataset.zip was created
+
+
+STEP 2: UPLOAD DATASET TO KAGGLE
+---------------------------------
+[  ] Go to https://www.kaggle.com/datasets
+[  ] Click "New Dataset"
+[  ] Upload tomato_dataset.zip (drag and drop)
+[  ] Set title: "Tomato Leaf Disease Dataset"
+[  ] Choose visibility: Private or Public
+[  ] Click "Create"
+[  ] Wait for upload to complete
+
+
+STEP 3: CREATE KAGGLE NOTEBOOK
+-------------------------------
+[  ] Go to https://www.kaggle.com/code
+[  ] Click "New Notebook"
+[  ] Set name: "YOLOv6 Disease Detection Training"
+[  ] Click "Accelerator" on right sidebar
+[  ] Select "GPU T4 x2" or "GPU P100" ⚠️ CRITICAL!
+[  ] Verify GPU is enabled (should see GPU icon)
+
+
+STEP 4: ADD YOUR DATASET
+-------------------------
+[  ] In notebook, click "+ Add Data" (right sidebar)
+[  ] Click "Your Datasets" tab
+[  ] Find "Tomato Leaf Disease Dataset"
+[  ] Click "Add"
+[  ] Verify dataset appears in "Data" section
+
+
+STEP 5: COPY TRAINING CODE
+---------------------------
+[  ] Open kaggle_training_code.py (in this project)
+[  ] Select ALL code (Ctrl+A)
+[  ] Copy (Ctrl+C)
+[  ] Paste into Kaggle notebook (Ctrl+V)
+[  ] Split into cells (optional but recommended):
+    - Click "+ Code" to add new cells
+    - Separate by the "CELL X:" comments
+
+
+STEP 6: RUN TRAINING
+--------------------
+[  ] Double-check GPU is enabled (Session Options)
+[  ] Click "Save Version" button (top right)
+[  ] Select "Save & Run All"
+[  ] Add version note: "Initial training run"
+[  ] Click "Save"
+[  ] WAIT 2-4 hours (don't close browser, but can minimize)
+
+
+STEP 7: MONITOR PROGRESS
+-------------------------
+[  ] Click "Console" tab to see real-time output
+[  ] Check GPU usage in "Session Options"
+[  ] Watch for any error messages
+[  ] Training logs will update in real-time
+
+
+STEP 8: DOWNLOAD RESULTS
+-------------------------
+[  ] After training completes, go to "Output" tab
+[  ] Find "yolov6_disease_detection_results.zip"
+[  ] Click download icon
+[  ] Save to your PC
+
+
+STEP 9: EXTRACT AND USE
+------------------------
+[  ] Extract yolov6_disease_detection_results.zip
+[  ] Copy best_ckpt.pt to your local project:
+     C:\Users\seinp\Documents\yolov6 config\YOLOv6\weights\
+[  ] Review training_results.txt for metrics
+[  ] Check training_results.png for performance graphs
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TESTING FIRST? (Recommended)
+-----------------------------
+Before running full 200 epochs, test with 5 epochs:
+
+In Cell 9, change:
+    --epochs 200 \
+To:
+    --epochs 5 \
+
+This takes ~10 minutes and confirms everything works!
+
+
+TROUBLESHOOTING:
+----------------
+❌ "Out of memory" → Change --batch 32 to --batch 16 or --batch 8
+❌ "Dataset not found" → Update path in Cell 5 manually
+❌ "Module not found" → Re-run Cell 1 (installation)
+❌ "Session timeout" → Training auto-saves, can resume
+❌ "No GPU available" → Check Accelerator setting is GPU (not None)
+
+
+FILES YOU NEED:
+---------------
+📄 KAGGLE_QUICKSTART.md     - Quick reference guide
+📄 kaggle_training_code.py   - All the code to copy
+📄 KAGGLE_SETUP_GUIDE.md     - Detailed instructions
+
+
+TRAINING TIME ESTIMATES:
+------------------------
+GPU T4 (Kaggle):     ~2-4 hours for 200 epochs  ✅
+GPU P100 (Kaggle):   ~3-5 hours for 200 epochs  ✅
+CPU (Your PC):       ~40-60 hours for 200 epochs ❌
+
+
+KAGGLE FREE TIER LIMITS:
+------------------------
+✓ 30 GPU hours per week
+✓ 12 hours max per session
+✓ Unlimited CPU hours
+✓ 20 GB disk space
+✓ 16 GB RAM (GPU instances)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Ready? Start with STEP 1! 🚀
+
+Questions? Check KAGGLE_QUICKSTART.md for detailed help.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
